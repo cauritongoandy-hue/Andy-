@@ -65,6 +65,12 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+The YOLO vehicle-counting example uses a separate environment because Ultralytics and OpenCV-contrib may install competing OpenCV packages. In a second virtual environment, install its dedicated dependencies:
+
+```bash
+pip install -r requirements-yolo.txt
+```
+
 ## Run
 
 Industrial sensor dashboard:
