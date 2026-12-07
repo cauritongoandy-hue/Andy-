@@ -6,6 +6,14 @@ This project uses a pretrained Ultralytics YOLOv8 model to detect road vehicles,
 
 The default COCO class IDs are car, motorcycle, bus and truck. The default model is `yolov8n.pt`; Ultralytics downloads the weights if they are not available locally.
 
+## Requirements
+
+Use a separate virtual environment for this project to avoid mixing the OpenCV package required by the CSRT/LBPH examples with the OpenCV dependency installed by Ultralytics.
+
+```bash
+pip install -r requirements-yolo.txt
+```
+
 ## Run
 
 ```bash
