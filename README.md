@@ -5,20 +5,22 @@ Electronic engineering projects focused on industrial data processing, sensor fu
 ## Projects
 
 ### 1. Industrial sensor data fusion
-A Streamlit application for exploring industrial process data, grouping correlated signals and generating representative signals. Includes robust statistical indicators and interactive visualizations.
+A Streamlit application for exploring industrial process data, grouping correlated signals and generating representative signals with robust statistical indicators and interactive visualizations.
 
 - **Main file:** [app_andy_v2.py](app_andy_v2.py)
 - **Dataset:** [dataset_distill.xlsx](dataset_distill.xlsx)
-- **Technologies:** Python, NumPy, Pandas, Streamlit, Plotly, statistical processing.
+- **Technologies:** Python, NumPy, Pandas, Streamlit, Plotly.
 
-This project is a data-processing and sensor-fusion prototype. It is not presented as a trained or production-deployed machine-learning model.
+This is a data-processing and sensor-fusion prototype, not a trained or production-deployed machine-learning model.
 
 ### 2. Computer vision
 
-- **CSRT object tracking:** select an object in the video feed and track it frame by frame.
-- **Motion detection:** compare consecutive frames and use KNN/MOG2 background subtraction to identify moving regions.
-
-See the individual project folders for setup and usage.
+| Project | Main techniques |
+|---|---|
+| [CSRT object tracking](projects/computer-vision/object_tracking/README.md) | OpenCV, ROI selection, visual tracking |
+| [Motion detection](projects/computer-vision/motion_detection/README.md) | Frame differencing, KNN, MOG2, morphology |
+| [Face detection and LBPH recognition](projects/computer-vision/face_recognition/README.md) | Haar cascades, LBPH, labeled image datasets |
+| [Vehicle detection and counting](projects/computer-vision/vehicle_counting/README.md) | YOLOv8, ByteTrack, ROI filtering, directional counting |
 
 ## Repository structure
 
@@ -29,11 +31,9 @@ See the individual project folders for setup and usage.
 ├── projects/
 │   └── computer-vision/
 │       ├── object_tracking/
-│       │   ├── tracking_csrt.py
-│       │   └── README.md
-│       └── motion_detection/
-│           ├── motion_detection.py
-│           └── README.md
+│       ├── motion_detection/
+│       ├── face_recognition/
+│       └── vehicle_counting/
 ├── requirements.txt
 └── .gitignore
 ```
@@ -65,7 +65,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Run the projects
+## Run
 
 Industrial sensor dashboard:
 
@@ -73,33 +73,51 @@ Industrial sensor dashboard:
 streamlit run app_andy_v2.py
 ```
 
-CSRT tracker (requires a webcam):
+CSRT object tracker (webcam):
 
 ```bash
 python projects/computer-vision/object_tracking/tracking_csrt.py
 ```
 
-Motion detection (pass a video file):
+Motion detection:
 
 ```bash
-python projects/computer-vision/motion_detection/motion_detection.py --input path/to/video.mp4
+python projects/computer-vision/motion_detection/motion_detection.py --input path/to/video.mp4 --show
 ```
 
-Press **s** or **q** to close the computer-vision windows.
+Train LBPH face recognition (use a local dataset with permission):
+
+```bash
+python projects/computer-vision/face_recognition/train_lbph.py --dataset path/to/dataset
+```
+
+Predict on an image:
+
+```bash
+python projects/computer-vision/face_recognition/predict_lbph.py --image path/to/image.jpg
+```
+
+YOLO vehicle counting:
+
+```bash
+python projects/computer-vision/vehicle_counting/vehicle_count.py --input path/to/traffic.mp4 --show
+```
 
 ## Skills demonstrated
 
 - Python scripting and application development
-- Data loading, cleaning and numerical processing
-- Correlation analysis and hierarchical grouping
-- Robust statistics for signal-quality assessment
-- Interactive data visualization
-- OpenCV video processing, object tracking and background subtraction
-- Reproducible environment setup and project documentation
+- Data loading, cleaning, numerical processing and correlation analysis
+- Robust statistics and interactive visualization
+- OpenCV image/video processing, object tracking and background subtraction
+- Classical face detection and LBPH recognition
+- Pretrained object detection, multi-object tracking and line-crossing logic
+- CLI configuration, dependency management and project documentation
 
-## Scope and next steps
+## Scope and limitations
 
-The computer-vision examples use classical OpenCV methods; they do not train neural networks. The industrial project currently focuses on data fusion and exploratory analysis. Future work can add automated tests, command-line configuration, documented experiments and a separately evaluated machine-learning baseline.
+The computer-vision projects are educational prototypes. LBPH recognition is sensitive to image conditions and must not be treated as a reliable identity-verification system. YOLO uses pretrained weights and has not been fine-tuned or benchmarked in this repository. Vehicle counts depend on camera position, ROI geometry, tracking stability and line-crossing parameters. The sensor-fusion application is not represented as a trained ML model.
+
+For a stronger ML engineering portfolio, the next step is a separate reproducible project that trains, validates and evaluates a model with documented metrics and leakage-safe data splits.
 
 ## Author
 
